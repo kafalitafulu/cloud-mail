@@ -51,7 +51,7 @@ jobs:
           cache-dependency-path: "./mail-worker/pnpm-lock.yaml"
 
       - name: 📦 Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: cd ../mail-vue && pnpm install --no-frozen-lockfile && pnpm run build && cd ../mail-worker && pnpm install --frozen-lockfile
         working-directory: ./mail-worker
 
       - name: 📡 Disable wrangler telemetry
